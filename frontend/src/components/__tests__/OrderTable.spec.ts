@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { mount } from '@vue/test-utils'
 import OrderTable from '../OrderTable.vue'
-import type { Order } from '@/types/order'
+import type { Order } from '../../types/order'
 
 const orders: Order[] = [
   { _id: '64b7f0c2a1b2c3d4e5f60001', productName: 'Widget A', quantity: 50, status: 'Pending', dueDate: '2026-12-20T00:00:00.000Z', createdAt: '', updatedAt: '' },
