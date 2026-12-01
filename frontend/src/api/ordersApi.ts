@@ -1,4 +1,4 @@
-import type { NewOrder, Order, OrderPage, OrderStatus } from '@/types/order'
+import type { NewOrder, Order, OrderPage, OrderSortField, OrderStatus, SortDirection } from '@/types/order'
 
 const BASE_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:3000'
 
@@ -15,9 +15,17 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   return res.json() as Promise<T>
 }
 
-export function listOrders(params: { page: number; limit: number; status?: OrderStatus | '' }) {
+export function listOrders(params: {
+  page: number
+  limit: number
+  status?: OrderStatus | ''
+  sortBy?: OrderSortField
+  sortOrder?: SortDirection
+}) {
   const query = new URLSearchParams({ page: String(params.page), limit: String(params.limit) })
   if (params.status) query.set('status', params.status)
+  if (params.sortBy) query.set('sortBy', params.sortBy)
+  if (params.sortOrder) query.set('sortOrder', params.sortOrder)
   return request<OrderPage>(`?${query}`)
 }
 

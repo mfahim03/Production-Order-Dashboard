@@ -47,7 +47,16 @@ const onFilter = (event: Event) => store.setFilter((event.target as HTMLSelectEl
       <p class="muted" aria-live="polite">{{ store.total }} {{ store.total === 1 ? 'order' : 'orders' }}</p>
     </div>
 
-    <OrderTable :orders="store.orders" :loading="store.loading" :updating-id="store.updatingId" @toggle="store.toggleStatus" />
+    <OrderTable
+      :orders="store.orders"
+      :loading="store.loading"
+      :updating-id="store.updatingId"
+      :sort-by="store.sortBy"
+      :sort-order="store.sortOrder"
+      @toggle="store.toggleStatus"
+      @sort="store.setSort"
+      @reverse-sort="store.reverseSort"
+    />
 
     <nav class="pagination" aria-label="Pagination">
       <button type="button" class="btn btn--sm" :disabled="store.page <= 1 || store.loading" @click="store.goToPage(store.page - 1)">Previous</button>

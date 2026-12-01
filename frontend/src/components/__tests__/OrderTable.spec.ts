@@ -4,11 +4,13 @@ import OrderTable from '../OrderTable.vue'
 import type { Order } from '../../types/order'
 
 const orders: Order[] = [
-  { _id: '64b7f0c2a1b2c3d4e5f60001', productName: 'Widget A', quantity: 50, status: 'Pending', dueDate: '2026-12-20T00:00:00.000Z', createdAt: '', updatedAt: '' },
-  { _id: '64b7f0c2a1b2c3d4e5f60002', productName: 'Gear B', quantity: 120, status: 'In Progress', dueDate: '2027-01-05T00:00:00.000Z', createdAt: '', updatedAt: '' },
+  { _id: '64b7f0c2a1b2c3d4e5f60001', productName: 'Widget A', quantity: 50, priorityScore: 21, status: 'Pending', dueDate: '2026-12-20T00:00:00.000Z', createdAt: '', updatedAt: '' },
+  { _id: '64b7f0c2a1b2c3d4e5f60002', productName: 'Gear B', quantity: 120, priorityScore: 6, status: 'In Progress', dueDate: '2027-01-05T00:00:00.000Z', createdAt: '', updatedAt: '' },
 ]
 
-const mountTable = (list = orders) => mount(OrderTable, { props: { orders: list, loading: false, updatingId: null } })
+const mountTable = (list = orders) => mount(OrderTable, {
+  props: { orders: list, loading: false, updatingId: null, sortBy: 'dueDate', sortOrder: 'asc' },
+})
 
 describe('OrderTable', () => {
   it('renders one row per order with its details', () => {
@@ -23,10 +25,11 @@ describe('OrderTable', () => {
 
   it('offers the next status action and emits toggle when clicked', async () => {
     const wrapper = mountTable()
-    const buttons = wrapper.findAll('button')
-    expect(buttons[0]!.text()).toBe('Start')
-    expect(buttons[1]!.text()).toBe('Complete')
-    await buttons[0]!.trigger('click')
+    const startButton = wrapper.get('button[aria-label="Start order #F60001"]')
+    const completeButton = wrapper.get('button[aria-label="Complete order #F60002"]')
+    expect(startButton.text()).toBe('Start')
+    expect(completeButton.text()).toBe('Complete')
+    await startButton.trigger('click')
     expect(wrapper.emitted('toggle')![0]).toEqual([orders[0]])
   })
 

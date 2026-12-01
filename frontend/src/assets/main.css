@@ -49,6 +49,10 @@ h1 { font-size: 26px; }
 .table-wrap { overflow-x: auto; }
 .table { width: 100%; border-collapse: collapse; }
 .table th { padding: 12px 16px; text-align: left; font-size: 13px; font-weight: 600; color: var(--muted); background: #fafbfa; border-bottom: 1px solid var(--line); }
+.sort-button { display: inline-flex; align-items: center; gap: 5px; padding: 0; font: inherit; font-weight: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+.sort-button:hover { color: var(--accent); }
+.sort-indicator { color: var(--accent); font-size: 14px; }
+.mobile-sort-controls { display: none; }
 .table td { padding: 14px 16px; border-bottom: 1px solid var(--line); vertical-align: middle; }
 .table tbody tr:last-child td { border-bottom: 0; }
 .num, .order-id { font-variant-numeric: tabular-nums; }
@@ -59,6 +63,10 @@ h1 { font-size: 26px; }
 .badge--pending { background: #fdebd9; color: #8a4b00; }
 .badge--in-progress { background: #dfeefb; color: #0b4f8a; }
 .badge--completed { background: #dcf3e7; color: #0a6b47; }
+.priority-score { display: inline-flex; align-items: baseline; gap: 3px; padding: 3px 8px; border-radius: 6px; background: #edf0ef; color: #43504b; font-variant-numeric: tabular-nums; font-weight: 700; }
+.priority-score small { font-size: 11px; font-weight: 500; }
+.priority-score--medium { background: #fff1cf; color: #765000; }
+.priority-score--high { background: #fde7e4; color: #9b3026; }
 
 /* Buttons and fields */
 .btn { padding: 9px 16px; font: inherit; font-weight: 600; color: var(--ink); background: #fff; border: 1px solid #c9d1ce; border-radius: 8px; cursor: pointer; transition: background 0.15s, transform 0.1s; }
@@ -94,6 +102,10 @@ h1 { font-size: 26px; }
 }
 @media (max-width: 720px) {
   .table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .table thead .sort-button { visibility: hidden; }
+  .mobile-sort-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+  .mobile-sort-controls label { font-size: 13px; font-weight: 600; }
+  .mobile-sort-controls .field { width: auto; flex: 1; min-width: 130px; }
   .table, .table tbody, .table tr, .table td { display: block; }
   .table tr { padding: 12px 16px; border-bottom: 1px solid var(--line); }
   .table td { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 6px 0; border: 0; }
