@@ -2,6 +2,8 @@
 
 A full-stack production-order dashboard for manufacturing teams, built with Vue 3, TypeScript, Express, and MongoDB.
 
+Live Site : https://production-order-dashboard-w56h.vercel.app
+
 ## Project Guides
 
 - [Frontend guide](frontend/README.md): setup, dashboard features, accessibility, tests, and frontend AI usage.
