@@ -39,7 +39,9 @@ function daysFromToday(days: number): Date {
 async function main() {
   await connectDb();
   const databaseName = Order.db.name;
-  console.log(`Connected to MongoDB database "${databaseName}".`);
+  const databaseHost = Order.db.host || "unknown host";
+  const databasePort = Order.db.port || "unknown port";
+  console.log(`Connected to MongoDB at ${databaseHost}:${databasePort}, database "${databaseName}".`);
   const existing = await Order.countDocuments();
   if (existing > 0 && !process.argv.includes("--force")) {
     console.log(`Found ${existing} existing orders; no changes made. Run "npm run seed -- --force" to replace all orders in "${databaseName}".`);
