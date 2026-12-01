@@ -38,9 +38,11 @@ function daysFromToday(days: number): Date {
 
 async function main() {
   await connectDb();
+  const databaseName = Order.db.name;
+  console.log(`Connected to MongoDB database "${databaseName}".`);
   const existing = await Order.countDocuments();
   if (existing > 0 && !process.argv.includes("--force")) {
-    console.log(`Found ${existing} existing orders. Run "npm run seed -- --force" to replace them.`);
+    console.log(`Found ${existing} existing orders; no changes made. Run "npm run seed -- --force" to replace all orders in "${databaseName}".`);
     return;
   }
   await Order.deleteMany({});
@@ -52,7 +54,7 @@ async function main() {
       dueDate: daysFromToday(days),
     })),
   );
-  console.log(`Seeded ${SAMPLE.length} orders.`);
+  console.log(`Seeded ${SAMPLE.length} orders into "${databaseName}".`);
 }
 
 main()

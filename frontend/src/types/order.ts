@@ -1,10 +1,13 @@
 export const ORDER_STATUSES = ['Pending', 'In Progress', 'Completed'] as const
 export type OrderStatus = (typeof ORDER_STATUSES)[number]
+export type OrderSortField = 'quantity' | 'priorityScore' | 'dueDate' | 'status'
+export type SortDirection = 'asc' | 'desc'
 
 export interface Order {
   _id: string
   productName: string
   quantity: number
+  priorityScore: number
   status: OrderStatus
   dueDate: string
   createdAt: string
